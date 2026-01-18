@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient History | ER Triage</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="auth-body">
+
+<div class="auth-wrapper">
+
+    <!-- LEFT PANEL (SAME AS LOGIN & INDEX) -->
+    <div class="auth-info">
+        <h1>Patient<br>History</h1>
+        <p>
+            Read-only record of previously<br>
+            assessed emergency patients.<br><br>
+            Used for clinical reference<br>
+            and audit purposes.
+        </p>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="auth-form">
+
+        <!-- TOP BAR (SAME STYLE) -->
+        <div class="top-bar">
+            <span class="user-text">
+                Logged in as <strong>{{ user }}</strong>
+            </span>
+
+            <div class="top-actions">
+                <a href="/" class="btn btn-secondary">Back</a>
+                <a href="/logout" class="btn btn-danger">Logout</a>
+            </div>
+        </div>
+
+        <h2>Patient History</h2>
+
+        <!-- FILTER FORM -->
+        <form method="get" style="margin-bottom:20px;">
+            <label><strong>Filter by Triage Level:</strong></label>
+            <select name="triage">
+                <option value="">All</option>
+                <option value="1">Critical</option>
+                <option value="2">High</option>
+                <option value="3">Medium</option>
+                <option value="4">Low</option>
+            </select>
+            <button type="submit">Apply</button>
+        </form>
+
+        <!-- TABLE -->
+        <div style="overflow-x:auto;">
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Age</th>
+                    <th>HR</th>
+                    <th>BP</th>
+                    <th>O₂</th>
+                    <th>Temp</th>
+                    <th>Pain</th>
+                    <th>Triage</th>
+                    <th>Visit Time</th>
+                </tr>
+
+                {% for r in records %}
+                <tr>
+                    <td>{{ r[0] }}</td>
+                    <td>{{ r[1] }}</td>
+                    <td>{{ r[2] }}</td>
+                    <td>{{ r[3] }}</td>
+                    <td>{{ r[4] }}</td>
+                    <td>{{ r[5] }}</td>
+                    <td>{{ r[6] }}</td>
+                    <td>{{ r[7] }}</td>
+                    <td>{{ r[8] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

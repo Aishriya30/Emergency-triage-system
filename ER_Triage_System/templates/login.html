@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Staff Login | Emergency Triage System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="auth-body">
+
+<div class="auth-wrapper">
+
+    <!-- Left branding panel -->
+    <div class="auth-info">
+        <h1>Emergency Room<br>Triage System</h1>
+        <p>
+            Secure clinical decision support system<br>
+            for authorized hospital staff.
+        </p>
+    </div>
+
+    <!-- Right login panel -->
+    <div class="auth-form">
+        <h2>Staff Login</h2>
+
+        <form method="post">
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" name="username" required>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" required>
+            </div>
+
+            <button type="submit">Login</button>
+        </form>
+
+        {% if error %}
+        <p class="error-text">{{ error }}</p>
+        {% endif %}
+
+        <p class="auth-footer">
+            Authorized access only • Hospital Internal System
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>
